@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   adaptive.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 18:30:11 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/22 20:51:37 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:08:12 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,10 +34,10 @@ void	disorder_ps(t_all *pswap)
 		}
 		i = i->next;
 	}
-	if (totale_pairs == 0)
-		pswap->disorder = 0.0;
+	if (!totale_pairs)
+		pswap->disorder = 0;
 	else
-		pswap->disorder = (double)mistakes / (double)totale_pairs;
+		pswap->disorder = (double)mistakes / totale_pairs;
 }
 
 void	adaptive_ps(t_all *pswap)

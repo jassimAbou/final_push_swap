@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 10:42:38 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/17 14:28:54 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:18:28 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ void	all_init(t_all *pswap)
 	pswap->a.tail = NULL;
 	pswap->b.tail = NULL;
 	pswap->levels = ADAPTIVE;
+	pswap->disorder = 0.0;
+	pswap->no_print = 0;
 	pswap->op.pa = 0;
 	pswap->op.pb = 0;
 	pswap->op.ra = 0;

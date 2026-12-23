@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_helpers.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:46:00 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/22 19:53:38 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:55:02 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,15 @@ int	atoi_ps(char *str, long *res)
 		i++;
 	}
 	if (!(str[i] >= '0' && str[i] <= '9'))
-		return (-1);
+		return (0);
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		*res = *res * 10 + (str[i++] - '0');
 		if ((*res * sign < INT_MIN || *res * sign > INT_MAX))
-			return (-1);
+			return (0);
 	}
-	if (str[i] != '\0')
-		return (-1);
+	if (str[i])
+		return (0);
 	*res = *res * sign;
 	return (1);
 }
@@ -51,7 +51,7 @@ int	check_dup(t_list *header)
 		while (header)
 		{
 			if (outer_header->content == header->content)
-				return (-1);
+				return (0);
 			header = header->next;
 		}
 		outer_header = outer_header->next;
@@ -72,7 +72,7 @@ int	check_flags(char *str, t_all *pswap)
 	else if (strcmp_ps("--bench", str) == 1)
 		pswap->bench = 1;
 	else
-		return (-1);
+		return (0);
 	return (1);
 }
 

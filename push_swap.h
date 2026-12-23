@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/22 19:21:59 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:47:59 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,9 +63,12 @@ typedef struct s_all
 	t_strategy	levels;
 	double		disorder;
 	int			bench;
+	int			no_print;
 }	t_all;
 
 /*parsing*/
+
+int		main_helper_ps(char **av, t_all *pswap);
 
 void	all_init(t_all *pswap);
 int		parsing_ps(char **av, int *i, t_all *pswap);

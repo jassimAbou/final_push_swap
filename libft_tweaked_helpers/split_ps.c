@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   split_ps.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:29:45 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/16 13:02:02 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:27:56 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ static char	**ft_loop(char **array_ptr, char *s, char c, size_t words)
 
 	i = 0;
 	k = 0;
-	while (words > 0 && s[i] != '\0')
+	while (words && s[i])
 	{
 		j = 0;
 		while (s[i] == c && s[i] != '\0')

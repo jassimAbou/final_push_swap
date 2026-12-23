@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:15:33 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/17 14:41:50 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 16:58:50 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,14 +34,14 @@ static int	parsing_int_ps(t_all *pswap, char **splited, long *res)
 
 	j = 0;
 	if (!splited || !splited[0])
-		return (-1);
+		return (0);
 	while (splited[j])
 	{
-		if (atoi_ps(splited[j], res) == -1)
-			return (-1);
+		if (!atoi_ps(splited[j], res))
+			return (0);
 		temp = lstnew_ps((int)*res);
 		if (!temp)
-			return (-1);
+			return (0);
 		lstadd_back_ps(pswap, temp);
 		j++;
 	}
@@ -51,22 +51,19 @@ static int	parsing_int_ps(t_all *pswap, char **splited, long *res)
 int	parsing_ps(char **av, int *i, t_all *pswap)
 {
 	long	res;
-	int		checker;
 	char	**splited;
 
 	if (av[*i][0] == '-' && av[*i][1] == '-')
 	{
-		checker = check_flags(av[*i], pswap);
-		if (checker == -1)
-			return (-1);
+		if (!check_flags(av[*i], pswap))
+			return (0);
 	}
 	else
 	{
 		splited = split_ps(av[*i], ' ');
-		checker = parsing_int_ps(pswap, splited, &res);
+		if (!parsing_int_ps(pswap, splited, &res))
+			return (free_splits(splited), 0);
 		free_splits(splited);
-		if (checker == -1)
-			return (-1);
 	}
 	return (1);
 }
