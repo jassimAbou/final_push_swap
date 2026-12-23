@@ -3,36 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:19:16 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/23 18:00:46 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 20:39:49 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-int	main_helper_ps(char **av, t_all *pswap)
-{
-	int		i;
-
-	i = 1;
-	while (av[i])
-	{
-		if (!parsing_ps(av, &i, pswap))
-			return (0);
-		i++;
-	}
-	if (!check_dup(pswap->a.head))
-		return (0);
-	if (pswap->a.size < 2 || pswap->no_print)
-		return (1);
-	disorder_ps(pswap);
-	call_flags(pswap);
-	if (pswap->bench == 1)
-		bench_ps(pswap);
-	return (1);
-}
 
 int	main(int ac, char **av)
 {

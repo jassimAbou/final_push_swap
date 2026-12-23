@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:29:45 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/23 19:12:35 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:20:27 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,7 @@ static char	**ft_loop(char **array_ptr, char *s, char c, size_t words)
 		k++;
 		words--;
 	}
+	array_ptr[k] = NULL;
 	return (array_ptr);
 }
 
