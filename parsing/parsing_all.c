@@ -6,7 +6,7 @@
 /*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:15:33 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/23 20:39:21 by eabdulla         ###   ########.fr       */
+/*   Updated: 2026/12/23 23:24:37 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@ int	main_helper_ps(char **av, t_all *pswap)
 		return (0);
 	if (pswap->a.size < 2 || pswap->no_print)
 		return (1);
+	assign_index(&pswap->a);
 	disorder_ps(pswap);
 	call_flags(pswap);
 	if (pswap->bench == 1)

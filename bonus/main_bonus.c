@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: eabdulla <eabdulla@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 09:31:27 by eabdulla          #+#    #+#             */
-/*   Updated: 2026/12/23 18:48:39 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 23:47:19 by eabdulla         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ static int	process(t_all *pswap)
 		if (!exec_instruction(line, pswap))
 		{
 			free(line);
+			get_next_line(-1);
 			return (0);
 		}
 		free(line);

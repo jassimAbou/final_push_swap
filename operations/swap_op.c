@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 11:44:39 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/23 17:19:42 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:55:46 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,9 @@ static void	swap_ps(t_stack *s)
 	temp = s->head->next->content;
 	s->head->next->content = s->head->content;
 	s->head->content = temp;
+	temp = s->head->next->index;
+	s->head->next->index = s->head->index;
+	s->head->index = temp;
 }
 
 void	sa(t_all *pswap)

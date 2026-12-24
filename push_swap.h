@@ -6,7 +6,7 @@
 /*   By: jaboulka <jaboulka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 14:51:08 by jaboulka          #+#    #+#             */
-/*   Updated: 2026/12/23 20:50:24 by jaboulka         ###   ########.fr       */
+/*   Updated: 2026/12/23 18:47:59 by jaboulka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,7 @@ int		strcmp_ps(char *s1, char *s2);
 int		strlen_ps(char *str);
 
 char	*substr_ps(char *s, unsigned int start, size_t len);
+void	*calloc_ps(size_t nmemb, size_t size);
 char	**split_ps(char *s, char c);
 
 /*strategies*/
